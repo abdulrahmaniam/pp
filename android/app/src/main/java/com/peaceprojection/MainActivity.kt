@@ -1,4 +1,4 @@
-package com.peaceprojection
+package com.peaceprojectionapp
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

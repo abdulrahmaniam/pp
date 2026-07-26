@@ -1,97 +1,23 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+## Mobile App (WebView Wrapper)
 
-# Getting Started
+This app is a native-feeling wrapper around the Piece Projection website (`{{WEBSITE_URL}}`). Its only job is to let people install "the app" instead of re-typing the URL — it should never look or feel like a browser.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+### Core behavior
+- **Full-screen, chrome-free.** No address bar, no browser UI, no visible indication anywhere that this is a WebView. Status bar color should match the active theme (light/dark) rather than the OS default.
+- **Theme.** Mirrors the website's light and dark themes exactly (tokens provided separately). App should follow system light/dark mode the same way the website does.
+- **Launch sequence:**
+  1. On open, show a branded screen: "Piece Projection" + a one-line description of what it is.
+  2. While that's showing, check the device's internet connection in the background.
+  3. If connected, load the website underneath and transition in once it's ready.
+  4. If not connected, stay on the branded screen and show a "Check your connection" / Retry state — never the default browser/Google "no internet" page.
+- **Mid-session connectivity loss.** If the user is navigating and a page fails to load (WiFi/data drops), don't show a broken page or system error. Return them to the same branded screen (name + description) with a retry option, styled consistently with the rest of the app.
+- **Links:**
+  - Links to pages on our own domain stay inside the app.
+  - Links to other domains (social links, citations, etc.) open in the system browser, not inside the app.
+- **Navigation.** Android hardware back button moves back through the site's page history (like browser back); if there's no history left, it exits the app as normal.
+- **No browser tells.** No pull-to-refresh bounce, no long-press "open in browser"/copy-link context menu, no zoom controls, no visible loading spinners that look like a browser's — only our own branded loading/error states.
 
-## Step 1: Start Metro
-
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
-
-To start the Metro dev server, run the following command from the root of your React Native project:
-
-```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+### Not in scope for this pass
+- Offline caching of site content (planned for later once the website itself supports it)
+- Push notifications
+- Any native screens beyond the wrapper (splash, offline/retry state)
