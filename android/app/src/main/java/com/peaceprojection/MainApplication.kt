@@ -1,4 +1,4 @@
-package com.peaceprojectionapp
+package com.peaceprojection
 
 import android.app.Application
 import com.facebook.react.PackageList
