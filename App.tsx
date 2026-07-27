@@ -24,7 +24,7 @@ import {
 } from 'react-native-safe-area-context';
 
 const WEBSITE_URL = 'https://peaceprojection.netlify.app/';
-const APP_NAME = 'Piece Projection';
+const APP_NAME = 'Peace Projection';
 const APP_DESCRIPTION = 'A mission to educate Muslims';
 const ALLOWED_HOSTS = ['peaceprojection.netlify.app', 'www.peaceprojection.netlify.app'];
 
